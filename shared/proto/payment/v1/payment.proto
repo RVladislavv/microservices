@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package payment.v1;
 
-// TODO: Заменить на актуальный go_package
 option go_package = "github.com/RVladislavv/shared/pkg/proto/payment/v1;paymentv1";
 
 // PaymentService обрабатывает оплату заказов
@@ -16,15 +15,18 @@ enum PaymentMethod {
   PAYMENT_METHOD_UNSPECIFIED = 0;
   PAYMENT_METHOD_CARD = 1;
   PAYMENT_METHOD_SBP = 2;
-  // TODO: Добавить остальные способы оплаты из описания задания
+  PAYMENT_METHOD_CREDIT_CARD = 3;
+  PAYMENT_METHOD_INVESTOR_MONEY = 4;
 }
 
 // Запрос на оплату заказа
 message PayOrderRequest {
   // UUID заказа
   string order_uuid = 1;
-
-  // TODO: Добавить остальные поля из описания задания
+  PaymentMethod payment_method = 2;
 }
 
-// TODO: Реализовать PayOrderResponse
+message PayOrderResponse {
+  // UUID транзакции оплаты
+  string transaction_uuid = 1;
+}
