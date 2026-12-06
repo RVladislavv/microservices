@@ -2,6 +2,10 @@ version: '3'
 
 vars:
   GO_VERSION: '1.26.0'
+
+# Линтер и go install — тот же SDK, что go.work (не системный 1.27+).
+env:
+  GOTOOLCHAIN: 'go{{.GO_VERSION}}'
   GOLANGCI_LINT_VERSION: 'v2.12.2'
   GCI_VERSION: 'v0.14.0'
   GOFUMPT_VERSION: 'v0.10.0'
